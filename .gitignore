@@ -1,0 +1,26 @@
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+
+# Logs & scratch outputs
+*.log
+scratch/
+tmp/
+
+# Local agent state / caches
+.agents/local/
+.cursor/local/

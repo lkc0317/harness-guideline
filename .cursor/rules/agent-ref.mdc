@@ -1,0 +1,8 @@
+---
+description: Route all project stages through the cross-agent playbook (AGENTS.md and phases/)
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at your local `harness-guideline` root (e.g. `<path-to-harness-guideline>/AGENTS.md`, or the repo-local copy) as the single source of truth.
+Before starting major work, identify the active stage in `phases/01-discovery.md` through `phases/05-release.md` and read only that phase file.
+Keep edits minimal, run real verification before claiming completion, and require explicit user confirmation before publishing, sending, pushing, or deleting.
