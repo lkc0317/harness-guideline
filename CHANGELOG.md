@@ -3,6 +3,9 @@
 All notable updates to this cross-agent harness guideline are recorded here.
 Versioning uses calendar versioning (`vYYYY.MM`, with optional patch `.1`, `.2`, ...).
 
+## v2026.12.4 (2026-12-30)
+- Fixed npm `bin` path (`"bin/cli.js"` instead of `"./bin/cli.js"`) so `npx harness-guideline` publishes cleanly with no stripped `bin` warning.
+
 ## v2026.12.3 (2026-12-30)
 - Added existing-project migration rules from real-world testing:
   - Preserve custom `TODO.md` files and append/update a compact `## Handoff Note` at the bottom.
