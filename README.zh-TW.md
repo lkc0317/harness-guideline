@@ -2,7 +2,7 @@
 
 [English](./README.md) | **繁體中文**
 
-> **版本**：`v2026.12.3`（2026年12月版）· 查看 [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
+> **版本**：`v2026.12.4`（2026年12月版）· [npm](https://www.npmjs.com/package/harness-guideline) · [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md) · [MIT License](./LICENSE)
 
 一套**自包含（Self-contained）、不綁特定工具與領域**的三部曲工作流，適用於各類 AI Agent（Antigravity、Cursor、Codex、Claude Code、CLI Agents）。
 
@@ -20,6 +20,10 @@ harness-guideline/
 ├── README.zh-TW.md                        # 總覽與安裝指南（繁體中文）
 ├── CHANGELOG.md                           # 版本紀錄（vYYYY.MM）
 ├── SECURITY.md                            # 安全與 Prompt-Injection 防護清單
+├── LICENSE                                # MIT License
+├── package.json                           # 零依賴 npm 套件設定
+├── bin/
+│   └── cli.js                             # CLI（`init` / `install-skill`）
 ├── .gitignore                             # 防止誤提交 .env / 金鑰 / 暫存檔
 ├── AGENTS.md                              # 跨工具瘦身總入口（< 60 行）
 │
@@ -49,19 +53,30 @@ harness-guideline/
 
 ## 安裝指南
 
-### 方案 A — 透過 Skills CLI 一行安裝（`skills.sh`）
-因為 `skills/project-lifecycle/` 已完全自包含，可直接從 GitHub 安裝：
+### 方案 A — 透過 npm 快速使用（`npx`）
+在任意專案一鍵建立 `GOAL.md`、`TODO.md`、`DONE.md`，或直接將 Skill 裝到全域：
+
+```bash
+# 在目前專案建立 GOAL.md、TODO.md、DONE.md（已存在檔案會自動跳過）
+npx harness-guideline init
+
+# 安裝 project-lifecycle 至 ~/.agents/skills/
+npx harness-guideline install-skill
+```
+
+*（Windows PowerShell 若封鎖 `.ps1` 腳本，請改用 `npx.cmd`。）*
+
+### 方案 B — 透過 Skills CLI 安裝（`skills.sh`）
+因為 `skills/project-lifecycle/` 已完全自包含，也可以直接從 GitHub 安裝：
 
 ```bash
 npx skills add lkc0317/harness-guideline
 ```
 
-*（Windows PowerShell 若封鎖 `.ps1` 腳本，請改用 `npx.cmd skills add lkc0317/harness-guideline`。）*
-
-### 方案 B — 手動 Clone（建議釘選版本 Tag）
+### 方案 C — 手動 Clone（建議釘選版本 Tag）
 
 ```bash
-git clone --branch v2026.12.3 https://github.com/lkc0317/harness-guideline.git
+git clone --branch v2026.12.4 https://github.com/lkc0317/harness-guideline.git
 cd harness-guideline
 ```
 
@@ -98,7 +113,7 @@ ln -s "$(pwd)/skills/project-lifecycle" ~/.agents/skills/project-lifecycle
 ### 安全更新
 ```bash
 git fetch --tags
-git diff v2026.12.3..origin/main
+git diff v2026.12.4..origin/main
 git checkout <new-tag>
 ```
 

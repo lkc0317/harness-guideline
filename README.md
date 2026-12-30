@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-> **Version**: `v2026.12.3` (Dec 2026) · See [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
+> **Version**: `v2026.12.4` (Dec 2026) · [npm](https://www.npmjs.com/package/harness-guideline) · [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md) · [MIT License](./LICENSE)
 
 A lean, **self-contained, tool-agnostic** 3-act workflow for coding and creative AI agents (Antigravity, Cursor, Codex, Claude Code, CLI agents).
 
@@ -20,6 +20,10 @@ harness-guideline/
 ├── README.zh-TW.md                        # Overview & installation guide (繁體中文)
 ├── CHANGELOG.md                           # Version history (vYYYY.MM)
 ├── SECURITY.md                            # Security & prompt-injection checklist
+├── LICENSE                                # MIT License
+├── package.json                           # Zero-dependency npm package
+├── bin/
+│   └── cli.js                             # CLI (`init` / `install-skill`)
 ├── .gitignore                             # Prevent accidental secret/temp commits
 ├── AGENTS.md                              # Lean cross-agent entry (< 60 lines)
 │
@@ -49,19 +53,30 @@ harness-guideline/
 
 ## Installation Guide
 
-### Option A — Quick Install via Skills CLI (`skills.sh`)
-Because `skills/project-lifecycle/` is fully self-contained, you can install it directly from GitHub:
+### Option A — Quick Start via npm (`npx`)
+Initialize `GOAL.md`, `TODO.md`, and `DONE.md` in any project, or install the skill globally:
+
+```bash
+# Create GOAL.md, TODO.md, and DONE.md in the current project (skips existing files)
+npx harness-guideline init
+
+# Install project-lifecycle into ~/.agents/skills/
+npx harness-guideline install-skill
+```
+
+*(On Windows PowerShell where `.ps1` scripts are restricted, use `npx.cmd` instead of `npx`.)*
+
+### Option B — Quick Install via Skills CLI (`skills.sh`)
+Because `skills/project-lifecycle/` is fully self-contained, you can also install it directly from GitHub:
 
 ```bash
 npx skills add lkc0317/harness-guideline
 ```
 
-*(On Windows PowerShell where `.ps1` scripts are restricted, run `npx.cmd skills add lkc0317/harness-guideline`.)*
-
-### Option B — Manual Clone (Pin a Version Tag for Safety)
+### Option C — Manual Clone (Pin a Version Tag for Safety)
 
 ```bash
-git clone --branch v2026.12.3 https://github.com/lkc0317/harness-guideline.git
+git clone --branch v2026.12.4 https://github.com/lkc0317/harness-guideline.git
 cd harness-guideline
 ```
 
@@ -98,7 +113,7 @@ Open any project and ask:
 ### Update Safely
 ```bash
 git fetch --tags
-git diff v2026.12.3..origin/main
+git diff v2026.12.4..origin/main
 git checkout <new-tag>
 ```
 
