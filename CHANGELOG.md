@@ -3,10 +3,16 @@
 All notable updates to this cross-agent harness guideline are recorded here.
 Versioning uses calendar versioning (`vYYYY.MM`, with optional patch `.1`, `.2`, ...).
 
+## v2026.12.1 (2026-12-30)
+- Consolidated the 5 phase files into the **iterative 3-act loop**:
+  - `phases/01-make-it-work.md` (align + minimal blueprint + vertical slice, inspired by `superpowers`)
+  - `phases/02-make-it-right.md` (evidence-first QA + regression check + `unslop` + safe ship, inspired by `gstack` & `pstack`)
+  - `phases/03-make-it-fast.md` (on-demand model down-routing, hooks, `/swarm`, automation & retro, inspired by `@EXM7777`)
+- Kept **1 router skill** (`skills/project-lifecycle/SKILL.md`) pointing to the 3 pure Markdown acts to minimize global metadata overhead.
+- Added `templates/global-rule.md` (~15 lines) with a small-task escape hatch.
+- Added English project-init state triad templates (`templates/project-init/{GOAL,TODO,DONE}.md`) plus cross-tool handoff rules and 1-line `Notes:` decision/pitfall logging in `DONE.md`.
+- Added bilingual READMEs: `README.md` (English first) and `README.zh-TW.md` (Traditional Chinese).
+
 ## v2026.12 (2026年12月版 · 2026-12-25)
 - Initial cross-agent playbook for **Antigravity**, **dsh**, and **Cursor**.
-- Added lean root entry `AGENTS.md` (< 60 lines) with directory map, stage gates, model routing, and non-negotiable rules.
-- Added pure Markdown stage playbooks in `phases/01-discovery.md` through `phases/05-release.md`.
-- Added reusable skill wrapper `skills/project-lifecycle/SKILL.md`.
-- Added Cursor thin adapter `.cursor/rules/agent-ref.mdc`.
-- Added Antigravity workflow notes in `references/antigravity-exm7777-notes.md` (based on `@EXM7777` *Master 95% of Google Antigravity In 17min*).
+- Added lean root entry `AGENTS.md` (< 60 lines), `.gitignore`, `SECURITY.md`, Cursor adapter `.cursor/rules/agent-ref.mdc`, and `@EXM7777` workflow notes.
