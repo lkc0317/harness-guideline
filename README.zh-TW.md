@@ -2,7 +2,7 @@
 
 [English](./README.md) | **繁體中文**
 
-> **版本**：`v2026.12.2`（2026年12月版）· 查看 [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
+> **版本**：`v2026.12.3`（2026年12月版）· 查看 [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
 
 一套**自包含（Self-contained）、不綁特定工具與領域**的三部曲工作流，適用於各類 AI Agent（Antigravity、Cursor、Codex、Claude Code、CLI Agents）。
 
@@ -61,7 +61,7 @@ npx skills add lkc0317/harness-guideline
 ### 方案 B — 手動 Clone（建議釘選版本 Tag）
 
 ```bash
-git clone --branch v2026.12.2 https://github.com/lkc0317/harness-guideline.git
+git clone --branch v2026.12.3 https://github.com/lkc0317/harness-guideline.git
 cd harness-guideline
 ```
 
@@ -98,7 +98,7 @@ ln -s "$(pwd)/skills/project-lifecycle" ~/.agents/skills/project-lifecycle
 ### 安全更新
 ```bash
 git fetch --tags
-git diff v2026.12.2..origin/main
+git diff v2026.12.3..origin/main
 git checkout <new-tag>
 ```
 

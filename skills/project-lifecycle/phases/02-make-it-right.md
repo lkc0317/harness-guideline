@@ -5,7 +5,7 @@
 
 ## Step 1 — Real Evidence Verification (No Proof, No Done)
 Run the checks relevant to this project type and record exact commands and actual outcomes:
-- **Software / Web / API**: typecheck, unit/integration tests, build, and visual screenshots when UI changes.
+- **Software / Web / API**: typecheck, unit/integration tests, build, and visual check/screenshots for UI changes (or explicitly note why visual verification was skipped).
 - **Apps / Games / Interactive Media**: engine lint/validation, critical path walkthrough, missing-asset check.
 - **Data / ML / Pipelines**: dataset/input integrity check, dry-run config, fixed-seed or baseline comparison.
 - **Media / Content**: visual/audio inspection against the brief before batching.

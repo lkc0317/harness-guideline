@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-> **Version**: `v2026.12.2` (Dec 2026) · See [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
+> **Version**: `v2026.12.3` (Dec 2026) · See [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
 
 A lean, **self-contained, tool-agnostic** 3-act workflow for coding and creative AI agents (Antigravity, Cursor, Codex, Claude Code, CLI agents).
 
@@ -61,7 +61,7 @@ npx skills add lkc0317/harness-guideline
 ### Option B — Manual Clone (Pin a Version Tag for Safety)
 
 ```bash
-git clone --branch v2026.12.2 https://github.com/lkc0317/harness-guideline.git
+git clone --branch v2026.12.3 https://github.com/lkc0317/harness-guideline.git
 cd harness-guideline
 ```
 
@@ -98,7 +98,7 @@ Open any project and ask:
 ### Update Safely
 ```bash
 git fetch --tags
-git diff v2026.12.2..origin/main
+git diff v2026.12.3..origin/main
 git checkout <new-tag>
 ```
 

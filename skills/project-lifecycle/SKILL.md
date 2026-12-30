@@ -1,10 +1,10 @@
 ---
 name: project-lifecycle
-version: "2026.12.2"
+version: "2026.12.3"
 description: Universal, tool-agnostic 3-act project lifecycle router (Make it work -> Make it right -> Make it fast). Load when starting a new project, adding a feature slice, verifying work, or optimizing a proven workflow across any coding or creative agent.
 ---
 
-# Project Lifecycle Router (`v2026.12.2`)
+# Project Lifecycle Router (`v2026.12.3`)
 
 A lightweight, **self-contained** skill routing to **3 pure Markdown playbooks** (`phases/`) and **starter templates** (`templates/`).
 Works with any agent that supports Markdown guidelines or `SKILL.md` (e.g., Antigravity, Cursor, Codex, Claude Code, CLI agents).
@@ -23,7 +23,7 @@ The 3 acts are **not** a one-shot waterfall — run **`01 -> 02`** as a tight lo
   - `phases/03-make-it-fast.md`
 
 ## Project State Triad & Handoff
-- **On project init**: Ensure `GOAL.md`, `TODO.md`, and `DONE.md` exist at the project root (copy from `templates/project-init/`).
+- **On project init**: Ensure `GOAL.md`, `TODO.md`, and `DONE.md` exist at the project root (copy from `templates/project-init/`; preserve any existing custom `TODO.md` and append a compact `## Handoff Note`).
 - **On session resume / tool switch**: Read `GOAL.md`, `TODO.md`, and the latest ~5 entries of `DONE.md` first.
 - **On slice completion**: Record verified results + a 1-line `Notes:` decision/pitfall in `DONE.md` and update `TODO.md` before handing off.
 

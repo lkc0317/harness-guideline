@@ -12,6 +12,9 @@
 ## Step 0 — Project State Triad (`GOAL.md` / `TODO.md` / `DONE.md`)
 - **Brand-new project**: Create `GOAL.md`, `TODO.md`, and `DONE.md` at the project root using `templates/project-init/`.
 - **Existing project / new session**: Read `GOAL.md`, `TODO.md`, and the latest ~5 entries of `DONE.md` first so you know what is already verified, what is next, and which pitfalls to avoid.
+- **Migrating an existing project**:
+  - If a custom `TODO.md` already exists, preserve it and simply append/update a compact `## Handoff Note` block at the bottom.
+  - If a large legacy `AGENTS.md` / `agents.md` exists (> 60 lines), do **not** overwrite it; add a Backlog note to slim it down later in Act 3 (`phases/03-make-it-fast.md`).
 
 ## Step 1 — Align (1-Minute Discovery)
 Lock these 4 bullets before writing code or generating assets:

@@ -3,6 +3,12 @@
 All notable updates to this cross-agent harness guideline are recorded here.
 Versioning uses calendar versioning (`vYYYY.MM`, with optional patch `.1`, `.2`, ...).
 
+## v2026.12.3 (2026-12-30)
+- Added existing-project migration rules from real-world testing:
+  - Preserve custom `TODO.md` files and append/update a compact `## Handoff Note` at the bottom.
+  - Do not overwrite large legacy `AGENTS.md` / `agents.md` (> 60 lines); queue slimming for Act 3 (`03-make-it-fast.md`).
+- Clarified Act 2 UI verification: check/screenshot UI changes or explicitly note why visual verification was skipped.
+
 ## v2026.12.2 (2026-12-30)
 - Made `skills/project-lifecycle/` **fully self-contained**: moved `phases/` and `templates/` inside `skills/project-lifecycle/` and removed duplicate root copies so `npx skills add` and manual installs work standalone.
 - **De-personalized** `SKILL.md`, `AGENTS.md`, `global-rule.md`, and all 3 acts: removed hardcoded personal skill names, model names, and tool-specific slash commands so the playbook stays universal and tool-agnostic.

@@ -1,6 +1,6 @@
 # Global Project Playbook (AGENTS.md)
 
-> Version: `v2026.12.2` (Dec 2026)
+> Version: `v2026.12.3` (Dec 2026)
 > Keep this file under 60 lines: map, 3-act loop, model routing, and hard rules only.
 > Load detailed procedures from `skills/project-lifecycle/` on demand.
 
