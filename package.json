@@ -1,0 +1,42 @@
+{
+  "name": "harness-guideline",
+  "version": "2026.12.3",
+  "description": "Lean, self-contained 3-act project lifecycle skill and templates (GOAL/TODO/DONE) for AI coding and creative agents.",
+  "license": "MIT",
+  "author": "lkc0317",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lkc0317/harness-guideline.git"
+  },
+  "homepage": "https://github.com/lkc0317/harness-guideline#readme",
+  "bugs": {
+    "url": "https://github.com/lkc0317/harness-guideline/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "agents-md",
+    "workflow",
+    "antigravity",
+    "cursor",
+    "codex",
+    "claude-code",
+    "skill"
+  ],
+  "bin": {
+    "harness-guideline": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "AGENTS.md",
+    "README.md",
+    "README.zh-TW.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
