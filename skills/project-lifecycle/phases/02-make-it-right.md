@@ -1,14 +1,14 @@
 # Act 2: Make It Right (`02-make-it-right.md`)
 
 > Goal: Prove the slice actually works with real evidence, strip bloat (`unslop`), guard against regressions, and ship safely.
-> Inspired by `gstack` (evidence-first QA) and `pstack` (`unslop` cleanup).
+> Principle: Evidence-first QA + minimal clean diffs.
 
 ## Step 1 — Real Evidence Verification (No Proof, No Done)
 Run the checks relevant to this project type and record exact commands and actual outcomes:
-- **Software / Web**: typecheck, unit tests, production build, and visual screenshots (desktop & mobile when UI changes).
-- **Ren'Py / Visual Novel**: Ren'Py lint, critical branch walkthrough, missing-asset check.
-- **AI / LoRA Pipeline**: `dataset-doctor` structural audit, dry-run config check, fixed-seed sample comparison.
-- **Image / Video / Media**: visual/audio inspection against the brief before batching.
+- **Software / Web / API**: typecheck, unit/integration tests, build, and visual screenshots when UI changes.
+- **Apps / Games / Interactive Media**: engine lint/validation, critical path walkthrough, missing-asset check.
+- **Data / ML / Pipelines**: dataset/input integrity check, dry-run config, fixed-seed or baseline comparison.
+- **Media / Content**: visual/audio inspection against the brief before batching.
 - **Research / Docs**: verify links, sources, quotes, and internal consistency.
 
 ## Step 2 — Regression Check (For Iterations)
@@ -24,11 +24,11 @@ Ask a second model or clean context to review the diff/plan for blind spots, sec
 
 ## Step 5 — Update State Triad, Handoff & Safe Release
 - Append the verified slice to `DONE.md` with exact verification evidence and a 1-line `Notes:` entry (key decision or pitfall to avoid repeating).
-- Move the completed slice out of `TODO.md`, promote the next slice (if ready), and fill in the short **Handoff Note** before switching tools (`Antigravity` / `dsh` / `Cursor`) or starting a new session.
+- Move the completed slice out of `TODO.md`, promote the next slice (if ready), and fill in the short **Handoff Note** before switching tools or starting a new session.
 - Summarize what changed, where outputs live, and any remaining warnings or skipped checks.
 - Dry-run any external or irreversible action first.
 - **Hard gate**: Wait for explicit user confirmation before publishing, deploying, sending external messages, pushing to remote, or deleting originals.
 
 ## Next Step
-- Normal small feature? **Done** — pick the next slice and loop back to `01-make-it-work.md`.
-- Painful bottleneck, high token cost, or repeated ≥ 3 times? Enter **`phases/03-make-it-fast.md`**.
+- Normal small feature? **Done** — pick the next slice and loop back to `phases/01-make-it-work.md`.
+- Painful bottleneck, high cost, or repeated 3+ times? Enter **`phases/03-make-it-fast.md`**.

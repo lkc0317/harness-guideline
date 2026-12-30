@@ -1,8 +1,8 @@
 ---
-description: Route all projects through the 3-act playbook (AGENTS.md and phases/)
+description: Route projects through the self-contained 3-act project-lifecycle skill
 alwaysApply: true
 ---
 
-Follow `AGENTS.md` at your local `harness-guideline` root (e.g. `<path-to-harness-guideline>/AGENTS.md`, or the repo-local copy) as the single source of truth.
-For each new project or feature slice, run `phases/01-make-it-work.md` -> `phases/02-make-it-right.md` (with regression checks and `unslop`), reading only the active file. Enter `phases/03-make-it-fast.md` only for proven bottlenecks or workflows repeated 3+ times.
+Follow `AGENTS.md` at your local `harness-guideline` root (or the repo-local copy of `skills/project-lifecycle/SKILL.md`).
+For each new project or feature slice, run `skills/project-lifecycle/phases/01-make-it-work.md` -> `02-make-it-right.md` (with regression checks and `unslop`), reading only the active file. Enter `03-make-it-fast.md` only for proven bottlenecks or workflows repeated 3+ times.
 Skip the loop for quick Q&A or small 1–2 file fixes. Always require explicit user confirmation before publishing, sending, pushing, or deleting.

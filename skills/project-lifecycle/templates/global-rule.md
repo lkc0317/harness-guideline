@@ -1,6 +1,6 @@
-# Global Harness Rule (Copy to Antigravity / Cursor / dsh)
+# Global Harness Rule (Copy to Any Agent's Global Rules)
 
-> Keep this global rule ultra-lean (~18 lines). Detailed steps live in `project-lifecycle` and `phases/`.
+> Keep this global rule ultra-lean (~15 lines). Detailed steps live in `project-lifecycle`.
 
 1. **New Project / Feature Slice Gate**:
    When starting a new project, adding a significant feature slice, or doing multi-step work,
@@ -10,6 +10,6 @@
    - **Escape hatch**: Skip the loop for quick Q&A or small 1–2 file fixes.
 
 2. **Non-Negotiable Safety Rules (Always On)**:
-   - Never publish, send external messages, push to remote, or start paid/long training jobs without explicit user confirmation.
+   - Never publish, send external messages, push to remote, or start paid/long jobs without explicit user confirmation.
    - Never fabricate verification results; report exact commands and actual outcomes.
    - Backup/quarantine before destructive cleanup; keep diffs minimal and scoped.

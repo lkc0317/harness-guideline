@@ -9,8 +9,8 @@
 - What this project will explicitly NOT do right now.
 
 ## Constraints
-- Target stack / engine / tools (`Antigravity` / `dsh` / `Cursor`):
-- Budget / VRAM / deadline / compatibility:
+- Target stack / tools:
+- Budget / compute / deadline / compatibility:
 
 ## Acceptance Criteria
 - [ ] Concrete, testable outcome #1

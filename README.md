@@ -2,20 +2,15 @@
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-> **Version**: `v2026.12` (Dec 2026) · See [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
+> **Version**: `v2026.12.2` (Dec 2026) · See [CHANGELOG.md](./CHANGELOG.md) · [SECURITY.md](./SECURITY.md)
 
-A lean, **single-source-of-truth** workflow for **Antigravity**, **dsh**, and **Cursor** — built around an **iterative 3-act loop**:
+A lean, **self-contained, tool-agnostic** 3-act workflow for coding and creative AI agents (Antigravity, Cursor, Codex, Claude Code, CLI agents).
 
 > **Make it work → Make it right → (on-demand) Make it fast**
 
-Instead of loading 60+ heavy engineering skills globally, this repo uses:
-- **1 ultra-lean global rule** (`templates/global-rule.md`, ~16 lines) with a small-task escape hatch.
-- **1 router skill** (`skills/project-lifecycle/SKILL.md`) so global skill metadata stays tiny.
-- **3 pure Markdown playbooks** (`phases/`) readable by any agent or human — read only the active act.
-
-## Iterative Loop (Not a Waterfall)
-- Run **`01-make-it-work` → `02-make-it-right`** as a tight loop for **each new project or feature slice** (with regression checks for existing features).
-- Enter **`03-make-it-fast`** only when a proven workflow becomes slow, costly, or repeats **3+ times**.
+- **Self-contained skill package**: `skills/project-lifecycle/` bundles `SKILL.md`, all 3 phase playbooks, and starter templates (`GOAL.md`, `TODO.md`, `DONE.md`, `global-rule.md`) — works cleanly whether installed via `npx skills add` or copied manually.
+- **Generic & unopinionated**: No hardcoded personal skills, frameworks, or model names — plug in your own domain skills during Act 2.
+- **Iterative, not waterfall**: Run `01 -> 02` per feature slice (with regression checks); enter `03` only when a proven workflow is slow, costly, or repeats **3+ times**.
 
 ## Structure
 
@@ -28,24 +23,22 @@ harness-guideline/
 ├── .gitignore                             # Prevent accidental secret/temp commits
 ├── AGENTS.md                              # Lean cross-agent entry (< 60 lines)
 │
-├── templates/
-│   ├── global-rule.md                     # Always-on global rule (~15 lines)
-│   └── project-init/                      # Starter triad for every new project
-│       ├── GOAL.md                        # Objective, non-goals, acceptance criteria
-│       ├── TODO.md                        # Active slice, backlog & handoff note
-│       └── DONE.md                        # Verified log + 1-line decision/pitfall notes
-│
 ├── skills/
-│   └── project-lifecycle/
-│       └── SKILL.md                       # Single router skill -> 3 acts
-│
-├── phases/                                # Pure Markdown 3-act playbooks
-│   ├── 01-make-it-work.md                 # Align + minimal blueprint + vertical slice
-│   ├── 02-make-it-right.md                # Evidence QA + regression + unslop + safe ship
-│   └── 03-make-it-fast.md                 # On-demand routing, hooks, /swarm, retro
+│   └── project-lifecycle/                 # Self-contained installable skill
+│       ├── SKILL.md                       # Single router skill -> 3 acts
+│       ├── phases/                        # Pure Markdown 3-act playbooks
+│       │   ├── 01-make-it-work.md         # Align + minimal blueprint + vertical slice
+│       │   ├── 02-make-it-right.md        # Evidence QA + regression + unslop + safe ship
+│       │   └── 03-make-it-fast.md         # On-demand routing, hooks, parallelism, retro
+│       └── templates/
+│           ├── global-rule.md             # Always-on global rule (~15 lines)
+│           └── project-init/              # Starter triad for every new project
+│               ├── GOAL.md                # Objective, non-goals, acceptance criteria
+│               ├── TODO.md                # Active slice, backlog & handoff note
+│               └── DONE.md                # Verified log + 1-line decision/pitfall notes
 │
 ├── references/
-│   └── antigravity-exm7777-notes.md       # Source notes & hook patterns
+│   └── antigravity-exm7777-notes.md       # Optional workflow notes & hook examples
 │
 └── .cursor/
     └── rules/
@@ -56,64 +49,56 @@ harness-guideline/
 
 ## Installation Guide
 
-### Step 1: Clone the repo (pin a version tag for safety)
+### Option A — Quick Install via Skills CLI (`skills.sh`)
+Because `skills/project-lifecycle/` is fully self-contained, you can install it directly from GitHub:
 
 ```bash
-git clone --branch v2026.12 https://github.com/lkc0317/harness-guideline.git
+npx skills add lkc0317/harness-guideline
+```
+
+*(On Windows PowerShell where `.ps1` scripts are restricted, run `npx.cmd skills add lkc0317/harness-guideline`.)*
+
+### Option B — Manual Clone (Pin a Version Tag for Safety)
+
+```bash
+git clone --branch v2026.12.2 https://github.com/lkc0317/harness-guideline.git
 cd harness-guideline
 ```
 
-### Step 2: Connect to your agent tool
-
-#### Option A — Antigravity (Global Skill + Lean Global Rule)
-1. Install `skills/project-lifecycle` into `~/.agents/skills/`:
-
+#### Antigravity (Global Skill + Optional Lean Global Rule)
 **Windows (PowerShell):**
 ```powershell
-# Recommended for stability: Copy
+# Recommended: Copy
 Copy-Item -Recurse ".\skills\project-lifecycle" "$HOME\.agents\skills\project-lifecycle"
 
-# Alternative: Junction (auto-syncs with your local clone; review updates before pulling)
+# Alternative: Junction (auto-syncs with your clone; review diffs before pulling)
 New-Item -ItemType Junction -Path "$HOME\.agents\skills\project-lifecycle" -Target "$PWD\skills\project-lifecycle"
 ```
 
 **macOS / Linux:**
 ```bash
-# Copy
 cp -r ./skills/project-lifecycle ~/.agents/skills/project-lifecycle
-
-# Or Symlink
+# Or symlink:
 ln -s "$(pwd)/skills/project-lifecycle" ~/.agents/skills/project-lifecycle
 ```
 
-2. *(Optional — enforce on every new project/feature)* Copy `templates/global-rule.md` into `~/.gemini/config/rules/project-lifecycle-gate.md`.
+*(Optional)* To enforce the 3-act gate on new projects/features while keeping small Q&A fast, copy `skills/project-lifecycle/templates/global-rule.md` into your agent's global rules folder (e.g. `~/.gemini/config/rules/project-lifecycle-gate.md`).
 
-#### Option B — Antigravity (Single Project Only)
-```bash
-mkdir -p /path/to/your-project/.agents/skills
-cp -r ./skills/project-lifecycle /path/to/your-project/.agents/skills/project-lifecycle
-```
+#### Cursor
+Copy `.cursor/rules/agent-ref.mdc` into your project's `.cursor/rules/` folder (and optionally paste `skills/project-lifecycle/templates/global-rule.md` into Cursor User Rules).
 
-#### Option C — Cursor
-Copy `.cursor/rules/agent-ref.mdc` into your target project's `.cursor/rules/` folder (and optionally paste `templates/global-rule.md` into Cursor User Rules).
+#### CLI / Other Agents
+Point the agent at `AGENTS.md` or `skills/project-lifecycle/SKILL.md`, and read only the active file inside `skills/project-lifecycle/phases/`.
 
-#### Option D — dsh / Any CLI Agent
-Point the agent at `AGENTS.md` in your local clone at startup, or add a 2-line pointer in the target project's `AGENTS.md`:
-
-```markdown
-Follow the shared 3-act playbook at `<path-to-harness-guideline>/AGENTS.md`.
-Read only the active act under `phases/01-make-it-work.md` .. `03-make-it-fast.md`.
-```
-
-### Step 3: Verify Installation
+### Verify Installation
 Open any project and ask:
-- *"Start a new feature slice and read Act 1 (`01-make-it-work.md`) before coding."*
-- Confirm the agent reads only `01-make-it-work.md` without dumping the other acts.
+- *"Start a new feature slice and read Act 1 (`01-make-it-work.md`) before making edits."*
+- Confirm the agent reads only `01-make-it-work.md` and checks/creates `GOAL.md`, `TODO.md`, and `DONE.md`.
 
-### Step 4: Update Safely
+### Update Safely
 ```bash
 git fetch --tags
-git diff v2026.12..origin/main
+git diff v2026.12.2..origin/main
 git checkout <new-tag>
 ```
 
@@ -121,5 +106,5 @@ git checkout <new-tag>
 
 ## Security & Public Repo Hygiene
 - Never commit `.env`, API keys, tokens, private URLs, or personal local paths.
-- Keep `AGENTS.md` under **60 lines** and move detailed playbooks into `phases/`, domain skills, or `references/`.
+- Keep `AGENTS.md` under **60 lines** and move detailed playbooks into `skills/project-lifecycle/phases/` or domain skills.
 - See [SECURITY.md](./SECURITY.md) for the full checklist.

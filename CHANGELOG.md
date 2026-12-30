@@ -3,6 +3,12 @@
 All notable updates to this cross-agent harness guideline are recorded here.
 Versioning uses calendar versioning (`vYYYY.MM`, with optional patch `.1`, `.2`, ...).
 
+## v2026.12.2 (2026-12-30)
+- Made `skills/project-lifecycle/` **fully self-contained**: moved `phases/` and `templates/` inside `skills/project-lifecycle/` and removed duplicate root copies so `npx skills add` and manual installs work standalone.
+- **De-personalized** `SKILL.md`, `AGENTS.md`, `global-rule.md`, and all 3 acts: removed hardcoded personal skill names, model names, and tool-specific slash commands so the playbook stays universal and tool-agnostic.
+- Updated `README.md` and `README.zh-TW.md` with `npx skills add lkc0317/harness-guideline` installation instructions.
+- Added MIT `LICENSE` (`Copyright (c) 2026 lkc0317`).
+
 ## v2026.12.1 (2026-12-30)
 - Consolidated the 5 phase files into the **iterative 3-act loop**:
   - `phases/01-make-it-work.md` (align + minimal blueprint + vertical slice, inspired by `superpowers`)
